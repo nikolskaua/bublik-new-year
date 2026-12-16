@@ -193,108 +193,97 @@
     }
   }
 </style>
-<!-- === ПИСЬМО («ПОДАРОК») ЦЕЛИКОМ НА ЭКРАНЕ ТЕЛЕФОНА === -->
+<!-- === ПИСЬМО (#envelopeModal): ПОЛНОЭКРАННЫЙ ФОН И ОТСТУПЫ 35PX У КАРТОЧКИ === -->
 <style>
   @media screen and (max-width: 767px) {
 
-    /* Контейнер модального окна */
-    #letterModal,
-    #giftModal,
-    [id*="letter"],
-    [id*="gift"],
-    [id*="modal"] {
+    /* Контейнер модального окна: фон на весь экран, отступ 35 px через padding */
+    #envelopeModal {
       position: fixed !important;
-      inset: 0 !important;
-      padding: 12px !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      padding: 35px !important;
+      margin: 0 !important;
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
       overflow: hidden !important;
+      z-index: 70 !important;
     }
 
-    /* Карточка письма: помещается в высоту экрана телефона вместе с кнопкой */
-    #letterModal>div,
-    #giftModal>div,
-    [id*="letter"]>div,
-    [id*="gift"]>div,
-    [id*="modal"]>div {
+    /* Карточка письма: целиком помещается внутри области с отступами 35 px */
+    #envelopeModal>div {
+      position: relative !important;
       width: 100% !important;
-      max-width: 350px !important;
-      max-height: 88dvh !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
       padding: 12px 14px !important;
       border-radius: 18px !important;
+      margin: 0 !important;
       display: flex !important;
       flex-direction: column !important;
       justify-content: space-between !important;
-      gap: 8px !important;
-      overflow-y: auto !important;
-      -webkit-overflow-scrolling: touch;
+      gap: 6px !important;
+      overflow: hidden !important;
+      animation: none !important;
     }
 
-    /* Заголовок письма */
-    #letterModal h1,
-    #letterModal h2,
-    #letterModal h3,
-    #giftModal h1,
-    #giftModal h2,
-    #giftModal h3,
-    [id*="letter"] h2,
-    [id*="letter"] h3,
-    [id*="modal"] h2,
-    [id*="modal"] h3 {
+    /* Верхний бейдж и заголовок письма */
+    #envelopeModal .text-center {
+      margin-bottom: 2px !important;
+    }
+
+    #envelopeModal h2,
+    #envelopeModal h3 {
       font-size: 16px !important;
       line-height: 1.15 !important;
-      margin: 0 !important;
+      margin: 2px 0 !important;
     }
 
-    /* Текст письма: компактный размер и плотный межстрочный интервал, чтобы вошел целиком */
-    #letterModal p,
-    #letterModal div,
-    #giftModal p,
-    #giftModal div,
-    [id*="letter"] p,
-    [id*="gift"] p,
-    [id*="modal"] p {
-      font-size: 11px !important;
-      line-height: 1.28 !important;
+    /* Текст письма: компактный размер, чтобы весь текст умещался на экране */
+    #envelopeModal .hand-font,
+    #envelopeModal .hand-font p,
+    #envelopeModal p {
+      font-size: 13px !important;
+      line-height: 1.25 !important;
+      margin-top: 0 !important;
+      margin-bottom: 4px !important;
     }
 
-    /* Убираем жесткое ограничение скролла на внутреннем блоке текста, чтобы весь текст отображался в карточке */
-    #letterModal .overflow-y-auto,
-    #giftModal .overflow-y-auto,
-    [id*="letter"] .overflow-y-auto,
-    [id*="gift"] .overflow-y-auto,
-    [id*="modal"] .overflow-y-auto {
-      max-height: none !important;
-      overflow: visible !important;
-      padding-right: 0 !important;
-    }
-
-    /* Уменьшаем отступы между абзацами внутри письма */
-    #letterModal p+p,
-    #giftModal p+p,
-    [id*="letter"] p+p,
-    [id*="gift"] p+p,
-    [id*="modal"] p+p {
+    #envelopeModal .space-y-4>*+* {
       margin-top: 4px !important;
     }
 
-    /* Кнопка под письмом: всегда внизу и нажимается без проблем */
-    #letterModal button,
-    #giftModal button,
-    [id*="letter"] button,
-    [id*="gift"] button,
-    [id*="modal"] button {
+    /* Кнопка закрытия «×» в правом верхнем углу письма */
+    #envelopeModal button[onclick*="closeModal"] {
+      top: 6px !important;
+      right: 8px !important;
+      font-size: 18px !important;
+      line-height: 1 !important;
+      padding: 2px 6px !important;
+      min-height: 0 !important;
+    }
+
+    /* Нижняя кнопка «Сохранить в сердце» */
+    #envelopeModal button[onclick*="triggerConfetti"] {
       flex-shrink: 0 !important;
+      width: 100% !important;
       min-height: 36px !important;
-      padding: 6px 14px !important;
+      padding: 8px 12px !important;
       font-size: 12px !important;
       line-height: 1.2 !important;
-      margin-top: 4px !important;
+      border-radius: 12px !important;
+      position: relative !important;
+      z-index: 20 !important;
+      pointer-events: auto !important;
     }
   }
 </style>
-<!-- === КОНЕЦ ПРАВКИ ПИСЬМА === -->
+<!-- === КОНЕЦ ПРАВКИ #envelopeModal === -->
 </head>
 <!-- === АДАПТАЦИЯ ПОД IPHONE 15 PRO / 16 PRO И БУРГЕР-МЕНЮ === -->
 <style>
