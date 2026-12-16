@@ -193,17 +193,19 @@
     }
   }
 </style>
-<!-- === ПИСЬМО (#envelopeModal): НАДЕЖНОЕ ОТКРЫТИЕ И ЗАКРЫТИЕ НА IPHONE === -->
+<!-- === ФИНАЛЬНЫЙ СТИЛЬ #envelopeModal ДЛЯ IPHONE === -->
 <style>
-  /* Всегда скрыто, если есть класс hidden */
-  #envelopeModal.hidden {
-    display: none !important;
-  }
-
   @media screen and (max-width: 767px) {
+    #envelopeModal.hidden {
+      display: none !important;
+    }
+
     #envelopeModal:not(.hidden) {
       position: fixed !important;
-      inset: 0 !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: 0 !important;
       width: 100vw !important;
       height: 100dvh !important;
       padding: 20px !important;
@@ -213,7 +215,7 @@
       justify-content: center !important;
       overflow-y: auto !important;
       -webkit-overflow-scrolling: touch;
-      z-index: 90 !important;
+      z-index: 999 !important;
     }
 
     #envelopeModal:not(.hidden)>div {
@@ -250,7 +252,6 @@
     }
   }
 </style>
-<!-- === КОНЕЦ ПРАВКИ #envelopeModal === -->
 </head>
 <!-- === АДАПТАЦИЯ ПОД IPHONE 15 PRO / 16 PRO И БУРГЕР-МЕНЮ === -->
 <style>
@@ -1193,49 +1194,48 @@
 </script>
 <script>
   (function () {
-    const modal = document.getElementById('envelopeModal');
-    if (!modal) return;
+    function getModal() {
+      return document.getElementById('envelopeModal');
+    }
 
-    function showEnvelopeModal() {
+    function openGift() {
+      const modal = getModal();
+      if (!modal) return;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       modal.style.setProperty('display', 'flex', 'important');
     }
 
-    function hideEnvelopeModal() {
+    function closeGift() {
+      const modal = getModal();
+      if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       modal.style.setProperty('display', 'none', 'important');
     }
 
-    // Если в коде страницы уже есть openModal / closeModal — дополняем их, не блокируя клик
-    const prevOpen = typeof window.openModal === 'function' ? window.openModal : null;
-    window.openModal = function () {
-      if (prevOpen) {
-        try { prevOpen(); } catch (err) { }
-      }
-      showEnvelopeModal();
-    };
+    window.openModal = openGift;
+    window.closeModal = closeGift;
 
-    const prevClose = typeof window.closeModal === 'function' ? window.closeModal : null;
-    window.closeModal = function () {
-      if (prevClose) {
-        try { prevClose(); } catch (err) { }
-      }
-      hideEnvelopeModal();
-    };
+    document.addEventListener('click', function (e) {
+      const modal = getModal();
+      if (!modal) return;
 
-    // Закрытие по клику на сам темный фон (не по карточке внутри)
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) {
-        window.closeModal();
+      const openTrigger = e.target.closest('[onclick*="openModal"]');
+      if (openTrigger) {
+        e.preventDefault();
+        openGift();
+        return;
+      }
+
+      if (modal.classList.contains('hidden')) return;
+
+      const closeTrigger = e.target.closest('#envelopeModal [onclick*="closeModal"]');
+      if (closeTrigger || e.target === modal) {
+        e.preventDefault();
+        closeGift();
       }
     });
-
-    // При старте держим скрытым, если стоит класс hidden
-    if (modal.classList.contains('hidden')) {
-      hideEnvelopeModal();
-    }
   })();
 </script>
 </body>
