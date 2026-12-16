@@ -193,16 +193,14 @@
     }
   }
 </style>
-<!-- === ЧИТАЕМОЕ ПИСЬМО (#envelopeModal) НА IPHONE === -->
+<!-- === ПИСЬМО (#envelopeModal): НАДЕЖНОЕ ОТКРЫТИЕ И ЗАКРЫТИЕ НА IPHONE === -->
 <style>
+  /* Всегда скрыто, если есть класс hidden */
+  #envelopeModal.hidden {
+    display: none !important;
+  }
+
   @media screen and (max-width: 767px) {
-
-    /* Когда окно закрыто — всегда скрыто */
-    #envelopeModal.hidden {
-      display: none !important;
-    }
-
-    /* Когда окно открыто — полноэкранный фон и прокрутка при необходимости */
     #envelopeModal:not(.hidden) {
       position: fixed !important;
       inset: 0 !important;
@@ -215,10 +213,9 @@
       justify-content: center !important;
       overflow-y: auto !important;
       -webkit-overflow-scrolling: touch;
-      z-index: 80 !important;
+      z-index: 90 !important;
     }
 
-    /* Карточка письма: читаемый размер и комфортная высота с прокруткой */
     #envelopeModal:not(.hidden)>div {
       position: relative !important;
       width: 100% !important;
@@ -1199,37 +1196,46 @@
     const modal = document.getElementById('envelopeModal');
     if (!modal) return;
 
-    function openGiftModal() {
+    function showEnvelopeModal() {
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      modal.style.display = 'flex';
+      modal.style.setProperty('display', 'flex', 'important');
     }
 
-    function closeGiftModal() {
+    function hideEnvelopeModal() {
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      modal.style.display = 'none';
+      modal.style.setProperty('display', 'none', 'important');
     }
 
-    document.querySelectorAll('[onclick*="openModal()"]').forEach(function (el) {
-      el.addEventListener('click', function (e) {
-        e.preventDefault();
-        openGiftModal();
-      });
-    });
+    // Если в коде страницы уже есть openModal / closeModal — дополняем их, не блокируя клик
+    const prevOpen = typeof window.openModal === 'function' ? window.openModal : null;
+    window.openModal = function () {
+      if (prevOpen) {
+        try { prevOpen(); } catch (err) { }
+      }
+      showEnvelopeModal();
+    };
 
-    modal.querySelectorAll('[onclick*="closeModal()"]').forEach(function (el) {
-      el.addEventListener('click', function (e) {
-        e.preventDefault();
-        closeGiftModal();
-      });
-    });
+    const prevClose = typeof window.closeModal === 'function' ? window.closeModal : null;
+    window.closeModal = function () {
+      if (prevClose) {
+        try { prevClose(); } catch (err) { }
+      }
+      hideEnvelopeModal();
+    };
 
+    // Закрытие по клику на сам темный фон (не по карточке внутри)
     modal.addEventListener('click', function (e) {
       if (e.target === modal) {
-        closeGiftModal();
+        window.closeModal();
       }
     });
+
+    // При старте держим скрытым, если стоит класс hidden
+    if (modal.classList.contains('hidden')) {
+      hideEnvelopeModal();
+    }
   })();
 </script>
 </body>
