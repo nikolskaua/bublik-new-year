@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>С Новым Годом, Бублик!</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Comfortaa (Rounded bubble fonts similar to Bups/Bubbles) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Fredoka:wght@400;600;700&family=Caveat:wght@600&display=swap"
+    rel="stylesheet">
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              900: '#0B1326',
+              800: '#111C33',
+              700: '#1A294A',
+              600: '#253861'
+            },
+            cream: {
+              100: '#FFFDF7',
+              200: '#FDF8EC',
+              300: '#F7EDD4',
+              400: '#EBD9B2'
+            },
+            retroRed: '#C0392B',
+            retroGold: '#D4AC0D',
+            pineGreen: '#1E4620'
+          },
+          fontFamily: {
+            bubble: ['Fredoka', 'Comfortaa', 'cursive', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+            body: ['Comfortaa', 'sans-serif'],
+          },
+          animation: {
+            'marquee': 'marquee 22s linear infinite',
+            'float': 'float 4s ease-in-out infinite',
+            'pulse-slow': 'pulse 3s ease-in-out infinite',
+            'snow': 'snow 10s linear infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-8px) rotate(1.5deg)' },
+            },
+            snow: {
+              '0%': { transform: 'translateY(-10vh) translateX(0)', opacity: '1' },
+              '100%': { transform: 'translateY(100vh) translateX(20px)', opacity: '0.2' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Styles & Vintage Textures */
+    body {
+      background-color: #0B1326;
+      color: #FDF8EC;
+      font-family: 'Comfortaa', sans-serif;
+      background-image:
+        radial-gradient(rgba(255, 253, 247, 0.05) 1px, transparent 0),
+        radial-gradient(rgba(255, 253, 247, 0.03) 1px, transparent 0);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+    }
+
+    .bubble-font {
+      font-family: 'Fredoka', 'Comfortaa', cursive;
+    }
+
+    .hand-font {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Paper Sticker / Polaroid Styling */
+    .polaroid-card {
+      background-color: #FDF8EC;
+      color: #1A294A;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 5px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-8px) scale(1.02) rotate(-0.5deg);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Decorative Tape */
+    .washi-tape {
+      position: absolute;
+      height: 28px;
+      width: 110px;
+      background-color: rgba(247, 237, 212, 0.75);
+      backdrop-filter: blur(2px);
+      border: 1px dashed rgba(192, 57, 43, 0.3);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      z-index: 20;
+    }
+
+    /* Stamp Effect */
+    .stamp-badge {
+      border: 2px dashed #C0392B;
+      background-color: #FDF8EC;
+      color: #C0392B;
+      transform: rotate(-6deg);
+    }
+
+    /* Snowfall overlay effect */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: #FDF8EC;
+      font-size: 1em;
+      pointer-events: none;
+      z-index: 40;
+      user-select: none;
+    }
+  </style>
+
+<style>
+  #burgerBtn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(17, 28, 51, 0.92);
+    border: 1px solid rgba(253, 248, 236, 0.25);
+    color: #FDF8EC;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media screen and (max-width: 767px) {
+    #burgerBtn {
+      display: inline-flex;
+    }
+
+    /* По умолчанию ссылки в шапке скрыты до нажатия на бургер */
+    header nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 16px;
+      right: 16px;
+      margin-top: 8px;
+      padding: 14px;
+      border-radius: 20px;
+      background: #111C33;
+      border: 1px solid rgba(253, 248, 236, 0.2);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      z-index: 60;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Открываем только при нажатии на кнопку бургера */
+    header nav.is-open {
+      display: flex;
+    }
+
+    header nav a {
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: #FDF8EC;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    header nav a:hover,
+    header nav a:active {
+      background: rgba(253, 248, 236, 0.1);
+    }
+  }
+</style>
+
+</head>
+<!-- === АДАПТАЦИЯ ПОД IPHONE 15 PRO / 16 PRO И БУРГЕР-МЕНЮ === -->
+<style>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Кнопка бургера скрыта на десктопе */
+  #burgerBtn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(17, 28, 51, 0.92);
+    border: 1px solid rgba(253, 248, 236, 0.25);
+    color: #FDF8EC;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* По умолчанию на мобильных (до 768px) меню закрыто */
+  @media screen and (max-width: 767px) {
+    #burgerBtn {
+      display: inline-flex;
+    }
+
+    header nav#mainNav {
+      display: none !important;
+      position: absolute;
+      top: 100%;
+      left: 16px;
+      right: 16px;
+      margin-top: 8px;
+      padding: 14px;
+      border-radius: 20px;
+      background: #111C33;
+      border: 1px solid rgba(253, 248, 236, 0.2);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      z-index: 60;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Открывается только при нажатии на кнопку бургера */
+    header nav#mainNav.is-open {
+      display: flex !important;
+    }
+
+    header nav#mainNav a {
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: #FDF8EC;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    header nav#mainNav a:hover,
+    header nav#mainNav a:active {
+      background: rgba(253, 248, 236, 0.1);
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    body {
+      padding-top: calc(env(safe-area-inset-top) + 8px);
+      padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
+    }
+
+    h1 {
+      font-size: clamp(36px, 11vw, 56px) !important;
+      line-height: 1.08 !important;
+      word-wrap: break-word;
+    }
+
+    h2 {
+      font-size: clamp(24px, 7vw, 34px) !important;
+      line-height: 1.2 !important;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+</style>
+
+<body class="min-h-screen relative overflow-x-hidden selection:bg-retroRed selection:text-cream-100">
+
+  <!-- FALLING SNOW ANIMATION CONTAINER -->
+  <div id="snowContainer" aria-hidden="true"></div>
+
+<header class="fixed top-0 left-0 right-0 z-50 px-4 py-3 bg-navy-900/90 backdrop-blur-md border-b border-cream-200/10">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <a href="#"
+      class="bubble-font text-xl md:text-2xl font-bold text-cream-200 flex items-center gap-2 hover:opacity-80 transition-opacity">
+      <span class="text-retroRed text-2xl">🎄</span> Кира
+    </a>
+
+    <!-- Единственный список навигации: в строку на ПК, выпадающий по бургеру на мобильных -->
+    <nav id="mainNav" aria-label="Навигация по сайту"
+      class="md:flex items-center gap-6 text-sm font-semibold text-cream-300">
+      <a href="#wish-1" class="hover:text-cream-100 transition-colors">01. Предисловие</a>
+      <a href="#wish-2" class="hover:text-cream-100 transition-colors">02. Free time</a>
+      <a href="#wish-3" class="hover:text-cream-100 transition-colors">03. Увлечения</a>
+      <a href="#wish-4" class="hover:text-cream-100 transition-colors">04. Мой Бублик</a>
+      <a href="#gallery" class="hover:text-cream-100 transition-colors">Фотки</a>
+    </nav>
+
+    <!-- Actions Buttons -->
+    <div class="flex items-center gap-2.5">
+      <button id="musicBtn" onclick="toggleAudio()"
+        class="p-2.5 rounded-full bg-navy-800 border border-cream-200/20 text-cream-200 hover:bg-navy-700 transition-all text-xs flex items-center gap-2"
+        title="Включить новогоднюю музыку">
+        <i class="fa-solid fa-compact-disc text-retroRed animate-spin" style="animation-duration: 4s;"></i>
+        <span class="hidden sm:inline text-xs">Music</span>
+      </button>
+
+      <button onclick="openModal()"
+        class="px-3 py-2 md:px-4 md:py-2 rounded-full bg-retroRed text-cream-100 bubble-font text-xs md:text-sm font-semibold hover:bg-red-700 transition-all shadow-lg flex items-center gap-2 transform hover:scale-105">
+        <i class="fa-solid fa-gift"></i>
+        <span>Подарок</span>
+      </button>
+
+      <button id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+        <i id="burgerIcon" class="fa-solid fa-bars text-base"></i>
+      </button>
+    </div>
+  </div>
+</header>
+  <!-- HERO SECTION -->
+  <section
+    class="pt-28 pb-12 px-4 min-h-[90vh] flex flex-col justify-center items-center text-center relative overflow-hidden">
+
+    <!-- Background decorative floating elements -->
+    <div class="absolute top-20 left-10 text-cream-400/20 text-6xl animate-float">❄</div>
+    <div class="absolute bottom-20 right-12 text-retroRed/20 text-7xl animate-float" style="animation-delay: 1.5s;">🍊
+    </div>
+    <div class="absolute top-1/3 right-1/4 text-retroGold/20 text-4xl animate-float" style="animation-delay: 2.5s;">✨
+    </div>
+
+    <!-- Main Greeting Badge -->
+    <div
+      class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream-200/10 border border-cream-200/20 text-cream-300 text-xs md:text-sm bubble-font mb-4 animate-pulse-slow">
+      <span class="w-2 h-2 rounded-full bg-retroRed"></span>
+      HAPPY NEW YEAR ! 🎅
+    </div>
+
+    <!-- Big Name Header (Bubble Font) -->
+    <h1
+      class="bubble-font text-5xl sm:text-7xl md:text-9xl font-bold tracking-wide text-cream-200 mb-4 drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]">
+      БУБЛИК
+    </h1>
+
+    <!-- Subtitle & Badge Collages -->
+    <div class="flex flex-wrap items-center justify-center gap-3 mb-8 max-w-2xl">
+      <span class="stamp-badge px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider">
+        Булочка ✦
+      </span>
+      <span class="px-4 py-1.5 rounded-full bg-cream-200 text-navy-900 font-bold text-xs uppercase tracking-wider">
+        С Новым Годом! 🎄
+      </span>
+      <span class="px-4 py-1.5 rounded-full border border-cream-300/40 text-cream-300 text-xs font-bold">
+        Пусть исполнятся мечты ✨
+      </span>
+    </div>
+
+    <!-- NEW YEAR COUNTDOWN TIMER WIDGET -->
+    <div class="bg-navy-800/80 border border-cream-200/20 rounded-2xl px-6 py-4 backdrop-blur-md mb-8 shadow-xl">
+      <p class="text-xs text-cream-400 uppercase tracking-widest font-semibold mb-3">До Нового Года осталось:</p>
+      <div class="flex items-center justify-center gap-4 text-center bubble-font">
+        <div class="flex flex-col">
+          <span id="countdownDays" class="text-2xl md:text-3xl font-bold text-cream-100">00</span>
+          <span class="text-[10px] text-cream-400 uppercase">Дней</span>
+        </div>
+        <span class="text-retroRed text-xl font-bold">:</span>
+        <div class="flex flex-col">
+          <span id="countdownHours" class="text-2xl md:text-3xl font-bold text-cream-100">00</span>
+          <span class="text-[10px] text-cream-400 uppercase">Часов</span>
+        </div>
+        <span class="text-retroRed text-xl font-bold">:</span>
+        <div class="flex flex-col">
+          <span id="countdownMinutes" class="text-2xl md:text-3xl font-bold text-cream-100">00</span>
+          <span class="text-[10px] text-cream-400 uppercase">Мин</span>
+        </div>
+        <span class="text-retroRed text-xl font-bold">:</span>
+        <div class="flex flex-col">
+          <span id="countdownSeconds" class="text-2xl md:text-3xl font-bold text-retroGold">00</span>
+          <span class="text-[10px] text-cream-400 uppercase">Сек</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Memory & Wishes Generator -->
+    <div
+      class="w-full max-w-md bg-navy-800/90 border border-cream-200/20 rounded-2xl p-5 backdrop-blur-md shadow-2xl mb-6 transform hover:scale-[1.01] transition-transform">
+      <p class="text-xs text-cream-400 mb-2 uppercase tracking-widest font-semibold">Новогоднее Предсказание 👇</p>
+      <div id="reasonBox" class="hand-font text-2xl text-cream-100 min-h-[50px] flex items-center justify-center">
+        «В новом году нас ждет ещё больше путешествий и положительных изменений в жизни!»
+      </div>
+      <button onclick="generateReason()"
+        class="mt-3 px-4 py-2 rounded-xl bg-navy-700 hover:bg-navy-600 border border-cream-200/10 text-cream-200 text-xs font-semibold transition-all flex items-center justify-center gap-2 mx-auto">
+        <i class="fa-solid fa-cookie-bite text-retroGold"></i>
+        Открыть новорогоднее желание
+      </button>
+    </div>
+
+    <!-- Scroll down indicator -->
+    <a href="#wish-1"
+      class="text-cream-400 text-xs flex flex-col items-center gap-2 hover:text-cream-100 transition-colors mt-2">
+      <span>Листай дальше</span>
+      <i class="fa-solid fa-chevron-down animate-bounce text-retroRed"></i>
+    </a>
+  </section>
+
+  <!-- MARQUEE RUNNING TEXT BANNER -->
+  <div
+    class="w-full bg-retroRed text-cream-100 py-3 overflow-hidden border-y-2 border-cream-200/20 rotate-[-1deg] shadow-lg my-6">
+    <div class="flex whitespace-nowrap animate-marquee bubble-font text-base md:text-lg tracking-wider font-semibold">
+      <span class="mx-6">🎄 С НОВЫМ ГОДОМ, БУБЛИК!</span>
+      <span class="mx-6">✨ ПУСТЬ ВСЕ МЕЧТЫ ИСПОЛНЯТСЯ</span>
+      <span class="mx-6">❄  УТЮНЫЙ И РОДНОЙ ЧЕЛОВЕК</span>
+      <span class="mx-6">🍊 ВОЛШЕБСТВА И СЧАСТЬЯ В НОВОМ ГОДУ!</span>
+      <span class="mx-6">🎄 С НОВЫМ ГОДОМ, КИРА!</span>
+      <span class="mx-6">✨ МИНИМУМ 3 НОВЫХ СТРАНЫ</span>
+      <span class="mx-6">❄ САМЫЙ УТЮНЫЙ И РОДНОЙ ЧЕЛОВЕК</span>
+      <span class="mx-6">🍊 ВОЛШЕБСТВА И СЧАСТЬЯ В НОВОМ ГОДУ!</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT: 4 NEW YEAR WISH BLOCKS -->
+  <div class="max-w-5xl mx-auto px-4 py-12 flex flex-col gap-24 md:gap-32">
+
+    <!-- BLOCK 1: ITOGI GODA -->
+    <section id="wish-1" class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center scroll-mt-24">
+      <!-- Text Part -->
+      <div class="md:col-span-7 flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <span
+            class="w-8 h-8 rounded-full bg-retroRed text-cream-100 flex items-center justify-center bubble-font font-bold text-sm">01</span>
+          <span class="text-retroGold text-sm font-semibold tracking-widest uppercase">Кто же такие Бублики</span>
+        </div>
+        <h2 class="bubble-font text-3xl md:text-4xl font-bold text-cream-200">
+          Надо разобраться 🎆
+        </h2>
+        <div
+          class="p-6 rounded-2xl bg-navy-800/60 border border-cream-200/15 backdrop-blur-sm text-cream-200 text-sm md:text-base leading-relaxed">
+          Для точного понимания, кто же такие бублики, вам нужно знать следующее. Бубликами называют таких людей, при взгляде на
+          которых вас охватывает восторг и умиление. Находясь рядом с бубликами, вы чувствуете тепло и уют — это как свой дом в
+          любой точке мира. С ними так же уютно, как у бабушки на кухне: запах испечённого пирога, травяной чай и снегопад за
+          окном. Если после этого вы не поняли, что значит уют, тогда мне нечего больше добавить. Для тех, кто понял, о каком
+          чувстве идёт речь, мы продолжим.
+        </div>
+        <div class="flex items-center gap-2 text-xs text-cream-400 font-medium">
+          <i class="fa-solid fa-snowflake text-retroRed"></i>
+          <span>Вайб: Вишневый пирог и любовь к котам</span>
+        </div>
+      </div>
+      <!-- Image Polaroid Container -->
+      <div class="md:col-span-5 flex justify-center">
+        <div class="polaroid-card p-4 rounded-xl relative max-w-xs w-full rotate-[-2deg]">
+          <div class="washi-tape -top-3 left-1/2 -translate-x-1/2 rotate-1"></div>
+          <div class="overflow-hidden rounded-lg mb-3 aspect-[4/5] bg-navy-900">
+            <img src="img/photo_cat_favourite.jpg"
+              alt="Новогоднее фото 1"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              onerror="this.src='https://placehold.co/600x750/111C33/FDF8EC?text=Новогоднее+Фото+1'">
+          </div>
+          <p class="hand-font text-2xl text-center font-bold text-navy-900">Мой праздник каждый день ✨</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 2: NEW DREAMS -->
+    <section id="wish-2" class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center scroll-mt-24">
+      <!-- Image Polaroid Container (Left on desktop) -->
+      <div class="md:col-span-5 flex justify-center order-2 md:order-1">
+        <div class="polaroid-card p-4 rounded-xl relative max-w-xs w-full rotate-[3deg]">
+          <div class="washi-tape -top-3 left-8 -rotate-3"></div>
+          <div class="overflow-hidden rounded-lg mb-3 aspect-[4/5] bg-navy-900">
+            <img src="img/photo_eating_ice-cream.jpg"
+              alt="Новогоднее фото 2"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              onerror="this.src='https://placehold.co/600x750/111C33/FDF8EC?text=Новогоднее+Фото+2'">
+          </div>
+          <p class="hand-font text-2xl text-center font-bold text-navy-900">Пусть всё сбудется! 🚀</p>
+        </div>
+      </div>
+      <!-- Text Part -->
+      <div class="md:col-span-7 flex flex-col gap-4 order-1 md:order-2">
+        <div class="flex items-center gap-3">
+          <span
+            class="w-8 h-8 rounded-full bg-retroGold text-navy-900 flex items-center justify-center bubble-font font-bold text-sm">02</span>
+          <span class="text-retroGold text-sm font-semibold tracking-widest uppercase">Времяпрепровождение</span>
+        </div>
+        <h2 class="bubble-font text-3xl md:text-4xl font-bold text-cream-200">
+          FREE TIME 🌟
+        </h2>
+        <div
+          class="p-6 rounded-2xl bg-navy-800/60 border border-cream-200/15 backdrop-blur-sm text-cream-200 text-sm md:text-base leading-relaxed">
+          Поговорим немного о том, чем занимаются бублики в свободное время. Надо отметить, что бублики очень активны, но недолгое
+          время. Обеденный, утренний или вечерний сон — это обязательная составляющая дня каждого уважающего себя бублика. Встают
+          они рано, но и ложатся тоже. Бублики любят хорошо поесть, поэтому готовят просто божественно: итальянский тёртый или
+          заливной пирог, ароматная татарская долма, настоящие русские котлеты или даже американский пирог‑бургер. Вы не
+          останетесь равнодушны ни к одной позиции — тарелки будут пусты. Кроме идеального вкуса блюд, бублики просто невероятно
+          шикарно умеют одеваться: позавидует любой Гоша Карцев. Вот только не нужно забывать, что бублики ещё и очень активны.
+          Они могут что‑нибудь уронить, сломать выключатель или что‑то исполнить, но не нужно бояться: как сломали, так и
+          отремонтируют — это они тоже хорошо умеют. Забыла добавить, что бублики не любят, когда их кусают, но остановиться их кусать просто невозможно.
+
+        </div>
+        <div class="flex items-center gap-2 text-xs text-cream-400 font-medium">
+          <i class="fa-solid fa-star text-retroGold"></i>
+          <span>Вайб: Новые возможности и приключения</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 3: WINTER COZINESS -->
+    <section id="wish-3" class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center scroll-mt-24">
+      <!-- Text Part -->
+      <div class="md:col-span-7 flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <span
+            class="w-8 h-8 rounded-full bg-cream-200 text-navy-900 flex items-center justify-center bubble-font font-bold text-sm">03</span>
+          <span class="text-retroGold text-sm font-semibold tracking-widest uppercase">Увлечения</span>
+        </div>
+        <h2 class="bubble-font text-3xl md:text-4xl font-bold text-cream-200">
+          Занятия и любимые дела ☕
+        </h2>
+        <div
+          class="p-6 rounded-2xl bg-navy-800/60 border border-cream-200/15 backdrop-blur-sm text-cream-200 text-sm md:text-base leading-relaxed">
+          У бубликов много хобби, но я расскажу о главных. Бублики очень любят животных, а особенно — котов. Ни один котик не
+          останется непоглаженным. Самое интересное — что у бубликов есть фотографии котиков со всех уголков Крыма и даже из-за
+          границы. Ниже будут прикреплены доказательства.
+          Второе хобби — путешествия. Только за один 2026 год бублик побывал на заснеженной вершине Ай-Петри, освоил новые виды
+          транспорта — снегоход — и вдоволь покатался на «ватрушках». Кроме того, мы посетили страну султанов — Турцию. Мы
+          продегустировали заморскую кухню, но выяснилось, что лучше бублика никакой султан не приготовит. Второй страной для
+          посещения стала солнечная Армения. Мы посмотрели на Арарат, погуляли по Еревану, поели очень вкусно — но не так вкусно,
+          как дома. В общем, бублики — отличные путешественники, а впереди ещё много новых и интересных стран.
+        </div>
+        <div class="flex items-center gap-2 text-xs text-cream-400 font-medium">
+          <i class="fa-solid fa-mug-hot text-cream-300"></i>
+          <span>Вайб: Пахлава и хаш</span>
+        </div>
+      </div>
+      <!-- Image Polaroid Container -->
+      <div class="md:col-span-5 flex justify-center">
+        <div class="polaroid-card p-4 rounded-xl relative max-w-xs w-full rotate-[-3deg]">
+          <div class="washi-tape -top-3 right-6 rotate-2"></div>
+          <div class="overflow-hidden rounded-lg mb-3 aspect-[4/5] bg-navy-900">
+            <img src="img/photo_instambull_bridge.jpg"
+              alt="Новогоднее фото 3"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              onerror="this.src='https://placehold.co/600x750/111C33/FDF8EC?text=Новогоднее+Фото+3'">
+          </div>
+          <p class="hand-font text-2xl text-center font-bold text-navy-900">Самые теплые вечера 🍊</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 4: LOVE & WISHES -->
+    <section id="wish-4" class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center scroll-mt-24">
+      <!-- Image Polaroid Container (Left on desktop) -->
+      <div class="md:col-span-5 flex justify-center order-2 md:order-1">
+        <div class="polaroid-card p-4 rounded-xl relative max-w-xs w-full rotate-[2deg]">
+          <div class="washi-tape -top-3 left-1/2 -translate-x-1/2 -rotate-1"></div>
+          <div class="overflow-hidden rounded-lg mb-3 aspect-[4/5] bg-navy-900">
+            <img src="img/photo_fixing_bake.jpg"
+              alt="Новогоднее фото 4"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              onerror="this.src='https://placehold.co/600x750/111C33/FDF8EC?text=Новогоднее+Фото+4'">
+          </div>
+          <p class="hand-font text-2xl text-center font-bold text-navy-900">Мое главное счастье ❤️</p>
+        </div>
+      </div>
+      <!-- Text Part -->
+      <div class="md:col-span-7 flex flex-col gap-4 order-1 md:order-2">
+        <div class="flex items-center gap-3">
+          <span
+            class="w-8 h-8 rounded-full bg-retroRed text-cream-100 flex items-center justify-center bubble-font font-bold text-sm">04</span>
+          <span class="text-retroGold text-sm font-semibold tracking-widest uppercase">Мой Бублик</span>
+        </div>
+        <h2 class="bubble-font text-3xl md:text-4xl font-bold text-cream-200">
+          Но ведь Бублики это редкость ❤️
+        </h2>
+        <div
+          class="p-6 rounded-2xl bg-navy-800/60 border border-cream-200/15 backdrop-blur-sm text-cream-200 text-sm md:text-base leading-relaxed">
+          Думаю, что после моего рассказа вы уже захотели себе бублика, однако не всё так просто. Так вышло, что я встретила в
+          жизни всего одного Бублика и, как вы уже поняли, он мой. Это самый добрый, милый и уютный человек, которого я когда-либо
+          встречала на своём пути.
+          Кира, я очень тебя люблю, и пусть эта новогодняя открытка будет тебе напоминать, какой ты уникальный и любимый человек.
+          Думаю, наступающий год подарит нам новые страны. Хотелось бы, чтобы и с жизнью всё сложилось — так и будет, как ни странно, всё в наших руках и мы уже ТАМ все это имеем. С Новым годом!
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="triggerConfetti()"
+            class="px-5 py-2.5 rounded-full bg-retroRed hover:bg-red-700 text-cream-100 font-bold bubble-font text-xs transition-all flex items-center gap-2 shadow-md">
+            <i class="fa-solid fa-champagne-glasses"></i>
+            <span>Запустить новогодний салют!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- INTERACTIVE PHOTO GALLERY SECTION -->
+  <section id="gallery" class="py-16 px-4 bg-navy-800/50 border-t border-cream-200/10 relative scroll-mt-20">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Section Title Header -->
+      <div class="text-center mb-10 flex flex-col items-center">
+        <span class="stamp-badge px-3 py-1 rounded text-xs font-bold uppercase mb-3">Альбом</span>
+        <h2 class="bubble-font text-4xl md:text-5xl font-bold text-cream-200 mb-3">
+          Галерея Воспоминаний ❄️
+        </h2>
+        <p class="text-cream-400 text-sm max-w-lg">
+          Кликни на любое фото, чтобы разглядеть лучше
+        </p>
+      </div>
+
+      <!-- Gallery Filter Buttons -->
+      <div class="flex flex-wrap justify-center gap-2 mb-8">
+        <button onclick="filterGallery('all')"
+          class="gallery-filter-btn active px-4 py-2 rounded-full text-xs font-bold bg-cream-200 text-navy-900 transition-all">Все
+          фото</button>
+        <button onclick="filterGallery('winter')"
+          class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-navy-700 text-cream-300 hover:bg-navy-600 transition-all">Коты</button>
+        <button onclick="filterGallery('smile')"
+          class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-navy-700 text-cream-300 hover:bg-navy-600 transition-all">Селфи</button>
+        <button onclick="filterGallery('travel')"
+          class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-navy-700 text-cream-300 hover:bg-navy-600 transition-all">Favourite moment</button>
+      </div>
+
+      <!-- Gallery Bento Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+        <!-- Gallery Item 1 -->
+        <div class="gallery-item category-winter polaroid-card p-3 rounded-2xl relative cursor-pointer group"
+          onclick="openLightbox('img/photo_cat_park.jpg', 'Поймал кота в парке')">
+          <div class="overflow-hidden rounded-xl aspect-square bg-navy-900 relative">
+            <img src="img/photo_cat_park.jpg"
+              alt="Галерея 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              onerror="this.src='https://placehold.co/600x600/111C33/FDF8EC?text=Галерея+1'">
+            <div
+              class="absolute inset-0 bg-navy-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <i class="fa-solid fa-magnifying-glass-plus text-cream-100 text-2xl"></i>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-3 px-1">
+            <span class="hand-font text-xl font-bold text-navy-900">Поймал кота в парке</span>
+            <button onclick="likePhoto(event, this)"
+              class="text-retroRed hover:scale-125 transition-transform text-sm flex items-center gap-1 font-bold">
+              <i class="fa-regular fa-heart"></i> <span class="like-count">19k</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Gallery Item 2 -->
+        <div
+          class="gallery-item category-smile polaroid-card p-3 rounded-2xl relative cursor-pointer group rotate-[1deg]"
+          onclick="openLightbox('img/photo_favourite2_home.jpg', 'Устал(')">
+          <div class="overflow-hidden rounded-xl aspect-square bg-navy-900 relative">
+            <img src="img/photo_favourite2_home.jpg"
+              alt="Галерея 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              onerror="this.src='https://placehold.co/600x600/111C33/FDF8EC?text=Галерея+2'">
+            <div
+              class="absolute inset-0 bg-navy-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <i class="fa-solid fa-magnifying-glass-plus text-cream-100 text-2xl"></i>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-3 px-1">
+            <span class="hand-font text-xl font-bold text-navy-900">Устал(</span>
+            <button onclick="likePhoto(event, this)"
+              class="text-retroRed hover:scale-125 transition-transform text-sm flex items-center gap-1 font-bold">
+              <i class="fa-regular fa-heart"></i> <span class="like-count">34k</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Gallery Item 3 -->
+        <div
+          class="gallery-item category-travel polaroid-card p-3 rounded-2xl relative cursor-pointer group rotate-[-1deg]"
+          onclick="openLightbox('img/photo_cake.jpg', 'Пироги с вишней')">
+          <div class="overflow-hidden rounded-xl aspect-square bg-navy-900 relative">
+            <img src="img/photo_cake.jpg"
+              alt="Галерея 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              onerror="this.src='https://placehold.co/600x600/111C33/FDF8EC?text=Галерея+3'">
+            <div
+              class="absolute inset-0 bg-navy-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <i class="fa-solid fa-magnifying-glass-plus text-cream-100 text-2xl"></i>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-3 px-1">
+            <span class="hand-font text-xl font-bold text-navy-900">Пироги с вишней</span>
+            <button onclick="likePhoto(event, this)"
+              class="text-retroRed hover:scale-125 transition-transform text-sm flex items-center gap-1 font-bold">
+              <i class="fa-regular fa-heart"></i> <span class="like-count">28k</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Gallery Item 4 -->
+        <div
+          class="gallery-item category-winter polaroid-card p-3 rounded-2xl relative cursor-pointer group rotate-[-2deg]"
+          onclick="openLightbox('img/photo_cat_Belogorsk.jpg', 'Мой красивый дед мороз')">
+          <div class="overflow-hidden rounded-xl aspect-square bg-navy-900 relative">
+            <img src="img/photo_cat_Belogorsk.jpg"
+              alt="Галерея 4" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              onerror="this.src='https://placehold.co/600x600/111C33/FDF8EC?text=Галерея+4'">
+            <div
+              class="absolute inset-0 bg-navy-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <i class="fa-solid fa-magnifying-glass-plus text-cream-100 text-2xl"></i>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-3 px-1">
+            <span class="hand-font text-xl font-bold text-navy-900">Красавчик ⚡</span>
+            <button onclick="likePhoto(event, this)"
+              class="text-retroRed hover:scale-125 transition-transform text-sm flex items-center gap-1 font-bold">
+              <i class="fa-regular fa-heart"></i> <span class="like-count">42k</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Gallery Item 5 -->
+        <div
+          class="gallery-item category-travel polaroid-card p-3 rounded-2xl relative cursor-pointer group rotate-[2deg]"
+          onclick="openLightbox('img/photo_Galata.jpg', 'Путешественник')">
+          <div class="overflow-hidden rounded-xl aspect-square bg-navy-900 relative">
+            <img src="img/photo_Galata.jpg"
+              alt="Галерея 5" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              onerror="this.src='https://placehold.co/600x600/111C33/FDF8EC?text=Галерея+5'">
+            <div
+              class="absolute inset-0 bg-navy-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <i class="fa-solid fa-magnifying-glass-plus text-cream-100 text-2xl"></i>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-3 px-1">
+            <span class="hand-font text-xl font-bold text-navy-900">Путешественник</span>
+            <button onclick="likePhoto(event, this)"
+              class="text-retroRed hover:scale-125 transition-transform text-sm flex items-center gap-1 font-bold">
+              <i class="fa-regular fa-heart"></i> <span class="like-count">25k</span>
+            </button>
+          </div>
+        </div>
+
+  <!-- Gallery Item 6 -->
+  <div class="gallery-item category-travel polaroid-card p-3 rounded-2xl relative cursor-pointer group rotate-[2deg]"
+    onclick="openLightbox('img/photo_cat_gorkovo.jpg', 'Снова поймал кота')">
+    <div class="overflow-hidden rounded-xl aspect-square bg-navy-900 relative">
+      <img src="img/photo_cat_gorkovo.jpg" alt="Галерея 5"
+        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+        onerror="this.src='https://placehold.co/600x600/111C33/FDF8EC?text=Галерея+5'">
+      <div
+        class="absolute inset-0 bg-navy-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+        <i class="fa-solid fa-magnifying-glass-plus text-cream-100 text-2xl"></i>
+      </div>
+    </div>
+    <div class="flex items-center justify-between mt-3 px-1">
+      <span class="hand-font text-xl font-bold text-navy-900">Снова поймал кота</span>
+      <button onclick="likePhoto(event, this)"
+        class="text-retroRed hover:scale-125 transition-transform text-sm flex items-center gap-1 font-bold">
+        <i class="fa-regular fa-heart"></i> <span class="like-count">45k</span>
+      </button>
+    </div>
+  </div>
+
+        <!-- Gallery Item 7 -->
+        <div class="gallery-item category-smile polaroid-card p-3 rounded-2xl relative cursor-pointer group"
+          onclick="openLightbox('img/photo_kissing.jpg', 'С Новым Годом, любимый! ❤️')">
+          <div class="overflow-hidden rounded-xl aspect-square bg-navy-900 relative">
+            <img src="img/photo_kissing.jpg"
+              alt="Галерея 6" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              onerror="this.src='https://placehold.co/600x600/111C33/FDF8EC?text=Галерея+6'">
+            <div
+              class="absolute inset-0 bg-navy-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <i class="fa-solid fa-magnifying-glass-plus text-cream-100 text-2xl"></i>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-3 px-1">
+            <span class="hand-font text-xl font-bold text-navy-900">Поцелуйчик ❤️</span>
+            <button onclick="likePhoto(event, this)"
+              class="text-retroRed hover:scale-125 transition-transform text-sm flex items-center gap-1 font-bold">
+              <i class="fa-regular fa-heart"></i> <span class="like-count">56k</span>
+            </button>
+          </div>
+        </div>
+
+<!-- Gallery Item 8 -->
+<div class="gallery-item category-travel polaroid-card p-3 rounded-2xl relative cursor-pointer group rotate-[2deg]"
+  onclick="openLightbox('img/photo_together.jpg', 'Together')">
+  <div class="overflow-hidden rounded-xl aspect-square bg-navy-900 relative">
+    <img src="img/photo_together.jpg" alt="Галерея 5"
+      class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+      onerror="this.src='https://placehold.co/600x600/111C33/FDF8EC?text=Галерея+5'">
+    <div
+      class="absolute inset-0 bg-navy-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+      <i class="fa-solid fa-magnifying-glass-plus text-cream-100 text-2xl"></i>
+    </div>
+  </div>
+  <div class="flex items-center justify-between mt-3 px-1">
+    <span class="hand-font text-xl font-bold text-navy-900">Together</span>
+    <button onclick="likePhoto(event, this)"
+      class="text-retroRed hover:scale-125 transition-transform text-sm flex items-center gap-1 font-bold">
+      <i class="fa-regular fa-heart"></i> <span class="like-count">68k</span>
+    </button>
+  </div>
+</div>
+
+<!-- Gallery Item 9 -->
+<div class="gallery-item category-travel polaroid-card p-3 rounded-2xl relative cursor-pointer group rotate-[2deg]"
+  onclick="openLightbox('img/photo_banya_dog.jpg', 'На отдыхе')">
+  <div class="overflow-hidden rounded-xl aspect-square bg-navy-900 relative">
+    <img src="img/photo_banya_dog.jpg" alt="Галерея 5"
+      class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+      onerror="this.src='https://placehold.co/600x600/111C33/FDF8EC?text=Галерея+5'">
+    <div
+      class="absolute inset-0 bg-navy-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+      <i class="fa-solid fa-magnifying-glass-plus text-cream-100 text-2xl"></i>
+    </div>
+  </div>
+  <div class="flex items-center justify-between mt-3 px-1">
+    <span class="hand-font text-xl font-bold text-navy-900">На отдыхе</span>
+    <button onclick="likePhoto(event, this)"
+      class="text-retroRed hover:scale-125 transition-transform text-sm flex items-center gap-1 font-bold">
+      <i class="fa-regular fa-heart"></i> <span class="like-count">72k</span>
+    </button>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER WITH LOVE WISHES -->
+  <footer class="py-12 px-4 bg-navy-900 text-center border-t border-cream-200/10">
+    <div class="max-w-md mx-auto flex flex-col items-center gap-4">
+      <div class="bubble-font text-2xl text-cream-200 font-bold">
+        С НОВЫМ ГОДОМ, КИРА! 🎄
+      </div>
+      <p class="text-xs text-cream-400">
+        Создано специально для тебя в честь Нового Года. Пусть каждый день приносит радость!
+      </p>
+      <button onclick="triggerConfetti()"
+        class="mt-2 px-6 py-2.5 rounded-full bg-cream-200 text-navy-900 font-bold text-xs hover:bg-cream-300 transition-all shadow-lg flex items-center gap-2">
+        <span>🎆 Запустить новогодний салют</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL FOR GALLERY -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-navy-900/90 backdrop-blur-md hidden items-center justify-center p-4"
+    onclick="closeLightbox()">
+    <div class="relative max-w-2xl w-full polaroid-card p-4 rounded-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()"
+        class="absolute top-2 right-4 text-navy-900 text-3xl font-bold hover:text-retroRed">&times;</button>
+      <div class="overflow-hidden rounded-xl aspect-[4/3] bg-navy-900 mb-3">
+        <img id="lightboxImg" src="" alt="Enlarged"  class="w-full h-full object-cover">
+      </div>
+      <p id="lightboxCaption" class="hand-font text-3xl text-center font-bold text-navy-900"></p>
+    </div>
+  </div>
+
+  <!-- SECRET NEW YEAR GIFT MODAL (LETTER) -->
+  <div id="envelopeModal"
+    class="fixed inset-0 z-50 bg-navy-900/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div
+      class="relative max-w-lg w-full bg-cream-200 text-navy-900 p-8 rounded-3xl shadow-2xl border-4 border-dashed border-retroRed animate-float">
+      <button onclick="closeModal()"
+        class="absolute top-4 right-5 text-navy-900 text-2xl font-bold hover:text-retroRed">&times;</button>
+
+      <div class="text-center mb-6">
+        <span class="stamp-badge px-3 py-1 rounded text-xs font-bold uppercase">Секретное новогоднее письмо</span>
+        <h3 class="bubble-font text-3xl font-bold text-navy-900 mt-2">С Новым Годом! 🎁</h3>
+      </div>
+
+      <div class="hand-font text-2xl leading-relaxed text-navy-800 space-y-4 mb-6">
+        <p>Дорогой мой, Кира!</p>
+        <p>Поздравляю тебя с Новым Годом! Спасибо тебе за весь этот чудесный год и за предыдущие тоже, за твою поддержку, уют и нежность.</p>
+        <p>Наступающий год принесет нам множество приятных моментов, неожиданно удачных поворотов судьбы, исполненных желаний, здоровье и радость, а я
+        всегда помогу, можешь на меня рассчитывать! Люблю.</p>
+        <p class="text-right font-bold text-retroRed">— Твой главный новогодний подарок ♥</p>
+      </div>
+
+      <button onclick="triggerConfetti(); closeModal();"
+        class="w-full py-3 rounded-xl bg-retroRed text-cream-100 bubble-font font-bold text-sm hover:bg-red-700 transition-all shadow-md flex items-center justify-center gap-2">
+        <span>Сохранить в сердце ❤️</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- AUDIO PLAYER (HIDDEN) -->
+  <audio id="bgAudio" loop>
+    <source
+      src="music/Linkin Park — Numb (Original) (www.lightaudio.ru).m4a"
+      type="audio/mpeg">
+  </audio>
+
+  <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+  <script>
+    // 1. Snow Effect Generator
+    function createSnow() {
+      const container = document.getElementById('snowContainer');
+      const flakeCount = 35;
+      const flakes = ['❄', '❅', '✦', '•'];
+
+      for (let i = 0; i < flakeCount; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake animate-snow';
+        flake.innerText = flakes[Math.floor(Math.random() * flakes.length)];
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.animationDuration = (Math.random() * 5 + 7) + 's';
+        flake.style.animationDelay = (Math.random() * 5) + 's';
+        flake.style.fontSize = (Math.random() * 1.2 + 0.6) + 'rem';
+        flake.style.opacity = Math.random() * 0.7 + 0.3;
+        container.appendChild(flake);
+      }
+    }
+    createSnow();
+
+    // 2. New Year Countdown Timer
+    function updateCountdown() {
+      const now = new Date();
+      let nextYear = now.getFullYear() + 1;
+      const newYearDate = new Date(`January 1, ${nextYear} 00:00:00`).getTime();
+      const diff = newYearDate - now.getTime();
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('countdownDays').innerText = d < 10 ? '0' + d : d;
+      document.getElementById('countdownHours').innerText = h < 10 ? '0' + h : h;
+      document.getElementById('countdownMinutes').innerText = m < 10 ? '0' + m : m;
+      document.getElementById('countdownSeconds').innerText = s < 10 ? '0' + s : s;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 3. New Year Confetti Effect
+    function triggerConfetti() {
+      var count = 220;
+      var defaults = { origin: { y: 0.7 } };
+
+      function fire(particleRatio, opts) {
+        confetti(Object.assign({}, defaults, opts, {
+          particleCount: Math.floor(count * particleRatio)
+        }));
+      }
+
+      fire(0.25, {
+        spread: 30,
+        startVelocity: 55,
+        colors: ['#C0392B', '#FDF8EC', '#D4AC0D']
+      });
+      fire(0.2, {
+        spread: 70,
+        colors: ['#FDF8EC', '#1E4620']
+      });
+      fire(0.35, {
+        spread: 100,
+        decay: 0.91,
+        scalar: 0.8
+      });
+      fire(0.1, {
+        spread: 120,
+        startVelocity: 25,
+        decay: 0.92,
+        colors: ['#C0392B', '#FDF8EC']
+      });
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(triggerConfetti, 800);
+    });
+
+    // 4. New Year Reasons / Predictions Generator
+    const loveReasons = [
+      "«В Новом Году нас ждет незабываемое путешествие вместе!»",
+      "«Пусть в новом году сбудется твое самое главное желание!»",
+      "«Ты делаешь любой день уютнее глинтвейна!»",
+      "«В наступающем году твои успехи умножатся в тысячу раз!»",
+      "«За твои самые теплые новогодние объятия!»",
+      "«Ты радуешь меня каждый день нового года!»",
+      "«В Новом Году мы создадим еще сотни красивых воспоминаний!»",
+      "«Я верю, что у тебя получится найти дело всей жизни для работы и развития!»",
+      "«Черная полоса всегда заканчивается, а после нее белая на сто лет длинной»",
+    ];
+
+    function generateReason() {
+      const box = document.getElementById('reasonBox');
+      const randomReason = loveReasons[Math.floor(Math.random() * loveReasons.length)];
+      box.style.opacity = 0;
+      setTimeout(() => {
+        box.innerText = randomReason;
+        box.style.opacity = 1;
+      }, 200);
+    }
+
+    // 5. Audio Toggle Logic
+    let isPlaying = false;
+    function toggleAudio() {
+      const audio = document.getElementById('bgAudio');
+      const btn = document.getElementById('musicBtn');
+      if (!isPlaying) {
+        audio.play().then(() => {
+          isPlaying = true;
+          btn.classList.add('bg-retroRed', 'text-cream-100');
+          btn.classList.remove('bg-navy-800');
+        }).catch(e => {
+          console.log("Audio playback error:", e);
+        });
+      } else {
+        audio.pause();
+        isPlaying = false;
+        btn.classList.remove('bg-retroRed', 'text-cream-100');
+        btn.classList.add('bg-navy-800');
+      }
+    }
+
+    // 6. Modal Controls
+    function openModal() {
+      document.getElementById('envelopeModal').classList.remove('hidden');
+      document.getElementById('envelopeModal').classList.add('flex');
+    }
+
+    function closeModal() {
+      document.getElementById('envelopeModal').classList.add('hidden');
+      document.getElementById('envelopeModal').classList.remove('flex');
+    }
+
+    // 7. Lightbox Controls
+    function openLightbox(imgSrc, captionText) {
+      document.getElementById('lightboxImg').src = imgSrc;
+      document.getElementById('lightboxCaption').innerText = captionText;
+      document.getElementById('lightbox').classList.remove('hidden');
+      document.getElementById('lightbox').classList.add('flex');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.getElementById('lightbox').classList.remove('flex');
+    }
+
+    // 8. Gallery Filter Logic
+    function filterGallery(category) {
+      const items = document.querySelectorAll('.gallery-item');
+      const buttons = document.querySelectorAll('.gallery-filter-btn');
+
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-cream-200', 'text-navy-900');
+        btn.classList.add('bg-navy-700', 'text-cream-300');
+      });
+
+      event.target.classList.remove('bg-navy-700', 'text-cream-300');
+      event.target.classList.add('bg-cream-200', 'text-navy-900');
+
+      items.forEach(item => {
+        if (category === 'all' || item.classList.contains('category-' + category)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // 9. Like Counter Logic
+    function likePhoto(e, btnElement) {
+      e.stopPropagation();
+      const countSpan = btnElement.querySelector('.like-count');
+      let currentLikes = parseInt(countSpan.innerText);
+
+      const icon = btnElement.querySelector('i');
+      if (icon.classList.contains('fa-regular')) {
+        icon.classList.remove('fa-regular');
+        icon.classList.add('fa-solid');
+        countSpan.innerText = currentLikes + 1;
+        triggerConfetti();
+      } else {
+        icon.classList.remove('fa-solid');
+        icon.classList.add('fa-regular');
+        countSpan.innerText = currentLikes - 1;
+      }
+    }
+  </script>
+ 
+<script>
+  (function () {
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mainNav = document.getElementById('mainNav');
+    const burgerIcon = document.getElementById('burgerIcon');
+    if (!burgerBtn || !mainNav) return;
+
+    function setMenu(open) {
+      mainNav.classList.toggle('is-open', open);
+      burgerBtn.setAttribute('aria-expanded', String(open));
+      if (burgerIcon) {
+        burgerIcon.className = open ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-base';
+      }
+    }
+
+    burgerBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setMenu(!mainNav.classList.contains('is-open'));
+    });
+
+    mainNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        setMenu(false);
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!mainNav.contains(e.target) && !burgerBtn.contains(e.target)) {
+        setMenu(false);
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 768) {
+        setMenu(false);
+      }
+    });
+  })();
+</script>
+
+</body>
+
+</html>
