@@ -193,12 +193,17 @@
     }
   }
 </style>
-<!-- === ПИСЬМО (#envelopeModal): ПОЛНОЭКРАННЫЙ ФОН И ОТСТУПЫ 35PX У КАРТОЧКИ === -->
+<!-- === ПИСЬМО (#envelopeModal): СКРЫТО ПО УМОЛЧАНИЮ, ОТКРЫВАЕТСЯ И ЗАКРЫВАЕТСЯ КОРРЕКТНО === -->
 <style>
   @media screen and (max-width: 767px) {
 
-    /* Контейнер модального окна: фон на весь экран, отступ 35 px через padding */
-    #envelopeModal {
+    /* По умолчанию окно скрыто, даже если задан display: flex */
+    #envelopeModal:not(.is-open) {
+      display: none !important;
+    }
+
+    /* Показываем окно только при наличии класса .is-open */
+    #envelopeModal.is-open {
       position: fixed !important;
       top: 0 !important;
       right: 0 !important;
@@ -215,8 +220,7 @@
       z-index: 70 !important;
     }
 
-    /* Карточка письма: целиком помещается внутри области с отступами 35 px */
-    #envelopeModal>div {
+    #envelopeModal.is-open>div {
       position: relative !important;
       width: 100% !important;
       max-width: 100% !important;
@@ -232,34 +236,31 @@
       animation: none !important;
     }
 
-    /* Верхний бейдж и заголовок письма */
-    #envelopeModal .text-center {
+    #envelopeModal.is-open .text-center {
       margin-bottom: 2px !important;
     }
 
-    #envelopeModal h2,
-    #envelopeModal h3 {
+    #envelopeModal.is-open h2,
+    #envelopeModal.is-open h3 {
       font-size: 16px !important;
       line-height: 1.15 !important;
       margin: 2px 0 !important;
     }
 
-    /* Текст письма: компактный размер, чтобы весь текст умещался на экране */
-    #envelopeModal .hand-font,
-    #envelopeModal .hand-font p,
-    #envelopeModal p {
+    #envelopeModal.is-open .hand-font,
+    #envelopeModal.is-open .hand-font p,
+    #envelopeModal.is-open p {
       font-size: 13px !important;
       line-height: 1.25 !important;
       margin-top: 0 !important;
       margin-bottom: 4px !important;
     }
 
-    #envelopeModal .space-y-4>*+* {
+    #envelopeModal.is-open .space-y-4>*+* {
       margin-top: 4px !important;
     }
 
-    /* Кнопка закрытия «×» в правом верхнем углу письма */
-    #envelopeModal button[onclick*="closeModal"] {
+    #envelopeModal.is-open button[onclick*="closeModal"] {
       top: 6px !important;
       right: 8px !important;
       font-size: 18px !important;
@@ -268,8 +269,8 @@
       min-height: 0 !important;
     }
 
-    /* Нижняя кнопка «Сохранить в сердце» */
-    #envelopeModal button[onclick*="triggerConfetti"] {
+    #envelopeModal.is-open button[onclick*="triggerConfetti"],
+    #envelopeModal.is-open button[onclick*="closeModal"]:not([aria-label]) {
       flex-shrink: 0 !important;
       width: 100% !important;
       min-height: 36px !important;
